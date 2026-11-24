@@ -8,10 +8,10 @@ com validação do nome para evitar cadastros errados.
 ## A equipe
 | Tema | Parte do artefato | Responsável |
 |---|---|---|
-| 1. Dados | Entidade e repositório com Spring Data JPA e MySQL | _(nome)_ |
-| 2. Interface | Interface web com Spring MVC e Thymeleaf | _(nome)_ |
-| 3. Padrões de projeto | Strategy nas regras de validação + camadas | _(nome)_ |
-| 4. Teste unitário | Testes JUnit 5 e Mockito | _(nome)_ |
+| 1. Dados | Entidade e repositório com Spring Data JPA e MySQL | Klaiver |
+| 2. Interface | Interface web com Spring MVC e Thymeleaf | Gabriel |
+| 3. Padrões de projeto | Strategy nas regras de validação + camadas | Emerson e Pablo |
+| 4. Teste unitário | Testes JUnit 5 e Mockito | Alexsander |
 
 ## Os quatro temas
 
