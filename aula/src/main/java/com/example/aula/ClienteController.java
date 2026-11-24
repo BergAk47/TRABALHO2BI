@@ -19,6 +19,11 @@ public class ClienteController {
         this.servico = servico;
     }
 
+    @GetMapping("/")
+    public String inicio() {
+        return "redirect:/clientes";   // a raiz do site abre direto a lista
+    }
+
     @GetMapping("/clientes")
     public String listar(Model model) {
         model.addAttribute("clientes", servico.listar());
