@@ -36,7 +36,7 @@ docker compose exec mysql mysql -ualuno -psenha aula -e "describe cliente;"
 
 ## 2. Interface (Spring MVC + Thymeleaf)
 
-**Mostrar:** `ClienteController.java`, `templates/clientes.html`
+**Mostrar:** `ClienteController.java`, `templates/clientes.html`, `static/css/estilo.css`
 
 **Falar:**
 1. "O fluxo é: navegador → **Controller** → serviço → banco → volta a página HTML."
@@ -47,6 +47,9 @@ docker compose exec mysql mysql -ualuno -psenha aula -e "describe cliente;"
 4. "No HTML, `th:each` repete a linha para cada cliente, `th:text` mostra o valor e
    `th:action` monta o endereço do formulário."
 5. "Depois de salvar usamos `redirect:` (Post/Redirect/Get): se apertar F5, não salva de novo."
+6. "O visual fica no `estilo.css`, dentro da pasta `static`. O Spring entrega o que está em
+   `static` direto ao navegador, e o HTML liga o arquivo com `th:href="@{/css/estilo.css}"`.
+   Separamos estrutura (HTML) de aparência (CSS)."
 
 **Demonstrar:** salvar **Ana** e **Carlos** → alterar Ana para **Ana Paula** → excluir **Carlos**
 → apertar F5 → mostrar o SQL (insert, update, delete) aparecendo no terminal.

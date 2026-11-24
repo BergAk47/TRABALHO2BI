@@ -1,0 +1,159 @@
+/* Estilo da página de clientes (arquivo estático servido pelo Spring em /css/estilo.css) */
+
+:root {
+    --fundo: #f3f5f9;
+    --cartao: #ffffff;
+    --texto: #1f2937;
+    --suave: #6b7280;
+    --borda: #e5e7eb;
+    --primaria: #2563eb;
+    --primaria-escura: #1d4ed8;
+    --perigo: #dc2626;
+    --perigo-fundo: #fef2f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 16px;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--cartao);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 28px;
+}
+
+.subtitulo {
+    margin: 0 0 24px;
+    color: var(--suave);
+}
+
+/* Mensagem de erro que vem das regras de validação */
+.erro {
+    background: var(--perigo-fundo);
+    color: var(--perigo);
+    border-left: 4px solid var(--perigo);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+}
+
+.novo {
+    margin-bottom: 24px;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--primaria);
+    color: #fff;
+}
+
+button:hover {
+    background: var(--primaria-escura);
+}
+
+button.secundario {
+    background: #eef2ff;
+    color: var(--primaria);
+}
+
+button.secundario:hover {
+    background: #e0e7ff;
+}
+
+button.perigo {
+    background: transparent;
+    color: var(--perigo);
+    border: 1px solid #fecaca;
+}
+
+button.perigo:hover {
+    background: var(--perigo-fundo);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--suave);
+    padding: 10px 8px;
+    border-bottom: 2px solid var(--borda);
+}
+
+td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--borda);
+    vertical-align: middle;
+}
+
+td.id {
+    width: 50px;
+    color: var(--suave);
+}
+
+td.acoes {
+    width: 1%;
+}
+
+.vazio {
+    text-align: center;
+    color: var(--suave);
+    padding: 24px;
+}
+
+/* Celular: empilha os campos */
+@media (max-width: 560px) {
+    .container {
+        padding: 20px;
+    }
+    form {
+        flex-direction: column;
+    }
+}

@@ -24,12 +24,18 @@ com validação do nome para evitar cadastros errados.
 - O MySQL roda no Docker (`docker-compose.yml`: banco `aula`, usuário `aluno`, senha `senha`).
 
 ### 2. Interface web (Spring MVC + Thymeleaf)
-- **Arquivos:** `ClienteController.java`, `templates/clientes.html`
+- **Arquivos:** `ClienteController.java`, `templates/clientes.html`, `static/css/estilo.css`
 - O navegador acessa `/clientes` → o `ClienteController` recebe → chama o `ClienteService`
   → devolve a página `clientes.html` com a lista.
 - `@GetMapping` lista; `@PostMapping` salva, altera e exclui.
 - No HTML: `th:each` repete a linha por cliente, `th:text` mostra o valor, `th:action` monta a URL.
 - Depois de cada ação usamos `redirect:/clientes` (padrão Post/Redirect/Get): F5 não salva de novo.
+- A raiz do site (`/`) redireciona para `/clientes`.
+- **CSS:** o visual da página fica em `src/main/resources/static/css/estilo.css`. Tudo que está na
+  pasta `static` o Spring entrega direto ao navegador, sem passar pelo controller. O HTML liga o
+  arquivo com `<link th:href="@{/css/estilo.css}">`. Assim o HTML cuida da estrutura e o CSS cuida
+  da aparência (cores, cartão central, botões, tabela e a caixa vermelha das mensagens de erro).
+  Também tem ajuste para tela de celular.
 
 ### 3. Padrões de projeto e boas práticas
 - **Padrão aplicado:** Strategy.
@@ -52,7 +58,7 @@ com validação do nome para evitar cadastros errados.
 - **Como rodar:** `./mvnw test` (com o MySQL no ar) → `BUILD SUCCESS`.
 
 ## Tecnologias
-Java 17 · Spring Boot · Spring Data JPA · MySQL 8 (Docker) · Spring MVC · Thymeleaf · JUnit 5 · Mockito · GitHub Codespaces
+Java 17 · Spring Boot · Spring Data JPA · MySQL 8 (Docker) · Spring MVC · Thymeleaf · HTML/CSS · JUnit 5 · Mockito · GitHub Codespaces
 
 ## Estrutura do projeto
 ```
@@ -72,6 +78,7 @@ aula/
     │   └── NomeSemNumeros.java        (Padrões)
     ├── main/resources/
     │   ├── application.properties     (Dados)
+    │   ├── static/css/estilo.css      (Interface - visual)
     │   └── templates/clientes.html    (Interface)
     └── test/java/com/example/aula/
         ├── RegrasDeNomeTest.java      (Testes)

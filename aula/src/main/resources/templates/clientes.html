@@ -2,37 +2,46 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Clientes</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
+<div class="container">
     <h1>Clientes</h1>
-    <p th:if="${erro}" th:text="${erro}" style="color: red;"></p>
+    <p class="subtitulo">Cadastre, altere e exclua clientes.</p>
 
-    <form th:action="@{/clientes}" method="post">
+    <p th:if="${erro}" th:text="${erro}" class="erro"></p>
+
+    <form th:action="@{/clientes}" method="post" class="novo">
         <input type="text" name="nome" placeholder="Nome do cliente">
         <button type="submit">Salvar</button>
     </form>
 
-    <table border="1" cellpadding="6">
+    <table>
         <tr>
             <th>ID</th>
             <th>Nome</th>
             <th>Ações</th>
         </tr>
         <tr th:each="cliente : ${clientes}">
-            <td th:text="${cliente.id}"></td>
+            <td class="id" th:text="${cliente.id}"></td>
             <td>
                 <form th:action="@{/clientes/{id}(id=${cliente.id})}" method="post">
                     <input type="text" name="nome" th:value="${cliente.nome}">
-                    <button type="submit">Alterar</button>
+                    <button type="submit" class="secundario">Alterar</button>
                 </form>
             </td>
-            <td>
+            <td class="acoes">
                 <form th:action="@{/clientes/{id}/excluir(id=${cliente.id})}" method="post">
-                    <button type="submit">Excluir</button>
+                    <button type="submit" class="perigo">Excluir</button>
                 </form>
             </td>
         </tr>
+        <tr th:if="${#lists.isEmpty(clientes)}">
+            <td colspan="3" class="vazio">Nenhum cliente cadastrado ainda.</td>
+        </tr>
     </table>
+</div>
 </body>
 </html>
