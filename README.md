@@ -26,7 +26,7 @@ com validação do nome para evitar cadastros errados.
 ### 2. Interface web (Spring MVC + Thymeleaf)
 - **Arquivos:** `ClienteController.java`, `templates/clientes.html`, `static/css/estilo.css`
 - O navegador acessa `/clientes` → o `ClienteController` recebe → chama o `ClienteService`
-  → devolve a página `clientes.html` com a lista.
+→ devolve a página `clientes.html` com a lista.
 - `@GetMapping` lista; `@PostMapping` salva, altera e exclui.
 - No HTML: `th:each` repete a linha por cliente, `th:text` mostra o valor, `th:action` monta a URL.
 - Depois de cada ação usamos `redirect:/clientes` (padrão Post/Redirect/Get): F5 não salva de novo.
