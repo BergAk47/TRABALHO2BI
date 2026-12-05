@@ -8,36 +8,48 @@ import org.junit.jupiter.api.Test;
 // Testa cada regra isolada: sem Spring e sem banco.
 class RegrasDeNomeTest {
 
-    @Test
-    void nomeObrigatorioRejeitaNomeVazio() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new NomeObrigatorio().validar(""));
+    private final NomeObrigatorio obrigatorio = new NomeObrigatorio();
+    private final NomeMinimo minimo = new NomeMinimo();
+    private final NomeSemCaracteresInvalidos caracteres =
+            new NomeSemCaracteresInvalidos();
+
+   @Test
+    void nomeObrigatorioRejeitaNuloEVazio() {
+        assertThrows(RegraDeNomeException.class,
+                () -> obrigatorio.validar(null));
+        assertThrows(RegraDeNomeException.class,
+                () -> obrigatorio.validar("   "));
     }
 
     @Test
     void nomeObrigatorioAceitaNomePreenchido() {
-        assertDoesNotThrow(() -> new NomeObrigatorio().validar("Ana"));
+        assertDoesNotThrow(() -> obrigatorio.validar("Ana"));
+    }
+
+    @Test
+    void nomeMinimoContaSomenteLetras() {
+        assertThrows(RegraDeNomeException.class,
+                () -> minimo.validar("A B"));
+        assertDoesNotThrow(() -> minimo.validar("Ana"));
     }
 
     @Test
     void nomeMinimoRejeitaDuasLetras() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new NomeMinimo().validar("Al"));
+        assertThrows(RegraDeNomeException.class,
+                () -> minimo.validar("Al"));
     }
 
     @Test
-    void nomeMinimoAceitaTresLetras() {
-        assertDoesNotThrow(() -> new NomeMinimo().validar("Ana"));
+    void aceitaAcentosHifenEApostrofo() {
+        assertDoesNotThrow(() -> caracteres.validar("João D'Ávila"));
+        assertDoesNotThrow(() -> caracteres.validar("Maria-Clara"));
     }
 
     @Test
-    void nomeSemNumerosRejeitaDigitos() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new NomeSemNumeros().validar("Ana2"));
-    }
-
-    @Test
-    void nomeSemNumerosAceitaSoLetras() {
-        assertDoesNotThrow(() -> new NomeSemNumeros().validar("Ana Paula"));
+    void rejeitaNumerosESimbolos() {
+        assertThrows(RegraDeNomeException.class,
+                () -> caracteres.validar("Ana2"));
+        assertThrows(RegraDeNomeException.class,
+                () -> caracteres.validar("Ana @ Silva"));
     }
 }

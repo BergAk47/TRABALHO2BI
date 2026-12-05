@@ -48,6 +48,25 @@ com validação do nome para evitar cadastros errados.
 - **Boa prática — camadas:** Controller (tela) → Service (regras) → Repository (banco).
   O controller não chama mais o repositório.
 
+  # Melhorias implementadas
+
+## Strategy
+- `RegraDeNome` continua sendo o contrato comum das estratégias.
+- `NomeObrigatorio` agora trata `null` e texto vazio.
+- `NomeMinimo` conta letras, não espaços ou símbolos.
+- `NomeSemCaracteresInvalidos` permite letras acentuadas, espaços, hífen e apóstrofo; rejeita números e símbolos.
+- `@Order` define a ordem de execução das estratégias injetadas pelo Spring.
+- `NomeSemNumeros` foi removida porque sua função já está coberta por `NomeSemCaracteresInvalidos`.
+
+## Camadas
+- `ClienteService` normaliza espaços e centraliza a execução das estratégias.
+- `buscarPorId` e `excluir` tratam clientes inexistentes com uma exceção própria.
+- `GlobalExceptionHandler` centraliza a apresentação das mensagens de erro na tela.
+- `ClienteController` ficou sem blocos `try/catch` repetidos.
+
+## Testes
+Foram atualizados os testes unitários das estratégias e do serviço. Eles cobrem nomes vazios, nomes curtos, acentos, hífens, apóstrofos, números, símbolos, normalização de espaços e clientes inexistentes.
+
 ### 4. Teste unitário (JUnit 5 + Mockito)
 - **Arquivos** em `src/test/java/com/example/aula`:
   - `RegrasDeNomeTest` — testa cada regra com `new`, sem Spring e sem banco.
