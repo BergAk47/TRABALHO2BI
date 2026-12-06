@@ -23,18 +23,23 @@ public class ClienteService {
     }
 
     public Cliente salvar(Integer id, String nome) {
-        String limpo = nome == null ? "" : nome.trim();
+        // tira espaços das pontas e junta espaços repetidos ("Ana   Paula" -> "Ana Paula")
+        String limpo = nome == null ? "" : nome.trim().replaceAll("\\s+", " ");
         regras.forEach(regra -> regra.validar(limpo));   // aplica todas as regras
 
         if (id == null) {                                 // id nulo = cliente novo
             return repositorio.save(new Cliente(limpo));
         }
-        Cliente cliente = repositorio.findById(id).orElseThrow();   // senão, altera
+        Cliente cliente = repositorio.findById(id)        // senão, altera
+                .orElseThrow(() -> new ClienteNaoEncontradoException(id));
         cliente.setNome(limpo);
         return repositorio.save(cliente);
     }
 
     public void excluir(Integer id) {
+        if (!repositorio.existsById(id)) {
+            throw new ClienteNaoEncontradoException(id);
+        }
         repositorio.deleteById(id);
     }
 }
