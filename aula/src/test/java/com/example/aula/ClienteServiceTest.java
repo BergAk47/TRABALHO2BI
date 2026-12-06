@@ -2,6 +2,7 @@ package com.example.aula;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -10,14 +11,14 @@ import static org.mockito.Mockito.when;
 import java.util.List;
 import java.util.Optional;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-import org.mockito.ArgumentMatchers;
 
 // Testa o serviço com um repositório "de mentira" (Mockito): não usa o banco.
 class ClienteServiceTest {
 
-   private final ClienteRepository repositorio = mock(ClienteRepository.class);
+    private final ClienteRepository repositorio = mock(ClienteRepository.class);
     private final ClienteService servico = new ClienteService(repositorio,
             List.of(new NomeObrigatorio(), new NomeMinimo(),
                     new NomeSemCaracteresInvalidos()));
@@ -25,6 +26,7 @@ class ClienteServiceTest {
     @BeforeEach
     void limparInteracoes() {
         org.mockito.Mockito.reset(repositorio);
+    }
 
     @Test
     void salvaClienteNovoNormalizandoEspacos() {

@@ -44,15 +44,21 @@ public class ClienteController {
     }
 
     @PostMapping("/clientes/{id}/excluir")
-    public String excluir(@PathVariable Integer id) {
-        servico.excluir(id);
+    public String excluir(@PathVariable Integer id,
+                          RedirectAttributes aviso) {
+        try {
+            servico.excluir(id);
+        } catch (ClienteNaoEncontradoException e) {
+            aviso.addFlashAttribute("erro", e.getMessage());   // cliente já não existe
+        }
         return "redirect:/clientes";
     }
 
     private String gravar(Integer id, String nome, RedirectAttributes aviso) {
         try {
             servico.salvar(id, nome);
-        } catch (IllegalArgumentException e) {
+        } catch (RegraDeNomeException | ClienteNaoEncontradoException
+                 | IllegalArgumentException e) {
             aviso.addFlashAttribute("erro", e.getMessage());   // mensagem da regra
         }
         return "redirect:/clientes";   // padrão Post/Redirect/Get
